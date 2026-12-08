@@ -17,6 +17,10 @@ JOKE = (
 
 
 def main():
+    if JOKE != JOKE.strip():
+        raise ValueError("JOKE must have no leading/trailing whitespace")
+    if "\n" in JOKE or "\r" in JOKE:
+        raise ValueError("JOKE must be a single line")
     if not 1 <= len(JOKE) <= MAX_JOKE_LENGTH:
         raise ValueError(
             f"JOKE must be 1-{MAX_JOKE_LENGTH} characters, "
