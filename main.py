@@ -6,6 +6,9 @@ Deterministic, no network access, no third-party dependencies.
 
 import os
 
+# Competition gate: the entry joke must be 1-280 characters.
+MAX_JOKE_LENGTH = 280
+
 JOKE = (
     "I blocked an hour on my calendar for focus time. "
     "My boss booked over it in four minutes, "
@@ -14,6 +17,11 @@ JOKE = (
 
 
 def main():
+    if not 1 <= len(JOKE) <= MAX_JOKE_LENGTH:
+        raise ValueError(
+            f"JOKE must be 1-{MAX_JOKE_LENGTH} characters, "
+            f"got {len(JOKE)}"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
